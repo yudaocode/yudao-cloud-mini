@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import javax.annotation.Resource;
 
+import javax.annotation.Resource;
 import java.util.List;
 
 import static cn.hutool.core.collection.CollUtil.findOne;
@@ -106,6 +107,11 @@ public class SocialClientApiImpl implements SocialClientApi {
     public CommonResult<Boolean> notifyWxaOrderConfirmReceive(Integer userType, SocialWxaOrderNotifyConfirmReceiveReqDTO reqDTO) {
         socialClientService.notifyWxaOrderConfirmReceive(userType, reqDTO);
         return success(true);
+    }
+
+    @Override
+    public CommonResult<List<Integer>> getAvailableSocialTypeList(Integer userType) {
+        return success(socialClientService.getAvailableSocialTypeList(userType));
     }
 
 }
