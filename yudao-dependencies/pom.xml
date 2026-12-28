@@ -51,7 +51,7 @@
         <!-- 服务保障相关 -->
         <lock4j.version>2.2.7</lock4j.version>
         <!-- 监控相关 -->
-        <skywalking.version>9.7.0</skywalking.version>
+        <skywalking.version>9.8.0</skywalking.version>
         <spring-boot-admin.version>3.5.11</spring-boot-admin.version>
         <opentelemetry.version>1.68.0</opentelemetry.version>
         <podam.version>8.0.2.RELEASE</podam.version>
@@ -495,7 +495,7 @@
             </dependency>
             <dependency>
                 <groupId>org.apache.skywalking</groupId>
-                <artifactId>apm-toolkit-webflux</artifactId>
+                <artifactId>apm-toolkit-webflux-6.x</artifactId>
                 <version>${skywalking.version}</version>
             </dependency>
 
