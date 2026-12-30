@@ -8,12 +8,12 @@ import javax.validation.constraints.NotEmpty;
 /**
  * @see <a href="https://developers.weixin.qq.com/miniprogram/dev/OpenApiDoc/qrcode-link/qr-code/getUnlimitedQRCode.html">获取不限制的小程序码</a>
  */
-@Schema(description = "RPC 服务 - 获得获取小程序码 Request DTO")
+@Schema(description = "RPC 服务 - 获取小程序码 Request DTO")
 @Data
 public class SocialWxQrcodeReqDTO {
 
     /**
-     * 页面路径不能携带参数（参数请放在scene字段里）
+     * 场景的默认值
      */
     public static final String SCENE = "";
     /**
@@ -46,7 +46,7 @@ public class SocialWxQrcodeReqDTO {
     @Schema(description = "二维码宽度", example = "430")
     private Integer width;
 
-    @Schema(description = "是否需要透明底色", example = "true")
+    @Schema(description = "是否自动配置线条颜色", example = "true")
     private Boolean autoColor;
 
     @Schema(description = "是否检查 page 是否存在", example = "true")

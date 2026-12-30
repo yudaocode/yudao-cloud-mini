@@ -1,12 +1,18 @@
 package cn.iocoder.yudao.module.system.api.social;
 
 import cn.iocoder.yudao.framework.common.pojo.CommonResult;
-import cn.iocoder.yudao.module.system.api.social.dto.*;
 import cn.iocoder.yudao.module.system.enums.ApiConstants;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.Parameters;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import cn.iocoder.yudao.module.system.api.social.dto.SocialWxJsapiSignatureRespDTO;
+import cn.iocoder.yudao.module.system.api.social.dto.SocialWxPhoneNumberInfoRespDTO;
+import cn.iocoder.yudao.module.system.api.social.dto.SocialWxQrcodeReqDTO;
+import cn.iocoder.yudao.module.system.api.social.dto.SocialWxaOrderNotifyConfirmReceiveReqDTO;
+import cn.iocoder.yudao.module.system.api.social.dto.SocialWxaOrderUploadShippingInfoReqDTO;
+import cn.iocoder.yudao.module.system.api.social.dto.SocialWxaSubscribeMessageSendReqDTO;
+import cn.iocoder.yudao.module.system.api.social.dto.SocialWxaSubscribeTemplateRespDTO;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.cloud.openfeign.SpringQueryMap;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -26,7 +32,7 @@ public interface SocialClientApi {
     @GetMapping(PREFIX + "/get-authorize-url")
     @Operation(summary = "获得社交平台的授权 URL")
     @Parameters({
-            @Parameter(name = "socialType", description = "社交平台的类型", example = "1", required = true),
+            @Parameter(name = "socialType", description = "社交平台的类型", example = "10", required = true),
             @Parameter(name = "userType", description = "用户类型", example = "1", required = true),
             @Parameter(name = "redirectUri", description = "重定向 URL", example = "https://www.iocoder.cn", required = true)
     })
@@ -57,7 +63,7 @@ public interface SocialClientApi {
     CommonResult<byte[]> getWxaQrcode(@SpringQueryMap SocialWxQrcodeReqDTO reqVO);
 
     @GetMapping(PREFIX + "/get-wxa-subscribe-template-list")
-    @Operation(summary = "获得微信小程订阅模板")
+    @Operation(summary = "获得微信小程序订阅模板")
     CommonResult<List<SocialWxaSubscribeTemplateRespDTO>> getWxaSubscribeTemplateList(@RequestParam("userType") Integer userType);
 
     @PostMapping(PREFIX + "/send-wxa-subscribe-message")
@@ -77,11 +83,11 @@ public interface SocialClientApi {
 
     @PostMapping(PREFIX + "/notify-wxa-order-confirm-receive")
     @Operation(summary = "通知订单收货到微信小程序")
-    CommonResult<Boolean>  notifyWxaOrderConfirmReceive(@RequestParam("userType") Integer userType,
-                                                        @Valid @RequestBody SocialWxaOrderNotifyConfirmReceiveReqDTO reqDTO);
+    CommonResult<Boolean> notifyWxaOrderConfirmReceive(@RequestParam("userType") Integer userType,
+                                                       @Valid @RequestBody SocialWxaOrderNotifyConfirmReceiveReqDTO reqDTO);
 
     @GetMapping(PREFIX + "/available-type-list")
-    @Operation(summary = "获得已配置的社交平台类型")
+    @Operation(summary = "查询已具备授权配置的社交平台类型列表")
     CommonResult<List<Integer>> getAvailableSocialTypeList(@RequestParam("userType") Integer userType);
 
 }

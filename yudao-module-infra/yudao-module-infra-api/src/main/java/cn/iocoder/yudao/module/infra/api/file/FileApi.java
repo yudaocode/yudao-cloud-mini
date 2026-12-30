@@ -69,7 +69,7 @@ public interface FileApi {
     @GetMapping(PREFIX + "/presigned-url")
     @Operation(summary = "生成文件预签名地址，用于读取")
     CommonResult<String> presignGetUrl(@NotEmpty(message = "URL 不能为空") @RequestParam("url") String url,
-                                       Integer expirationSeconds);
+                                       @RequestParam(value = "expirationSeconds", required = false) Integer expirationSeconds);
 
     /**
      * 生成文件预签名地址，用于读取
@@ -81,13 +81,46 @@ public interface FileApi {
      * @return 文件预签名地址
      */
     default String presignGetUrlQuietly(String url) {
-        CommonResult<String> result = presignGetUrl(url, null);
-        return result != null && result.isSuccess() ? result.getData() : url;
+        return presignGetUrlQuietly(url, null);
+    }
+
+    /**
+     * 生成文件预签名地址，用于读取
+     *
+     * 本地存储不支持预签名，或远程调用返回失败结果时，直接返回原地址
+     *
+     * @param url 完整的文件访问地址
+     * @param expirationSeconds 访问有效期，单位秒
+     * @return 文件预签名地址
+     */
+    default String presignGetUrlQuietly(@NotEmpty(message = "URL 不能为空") String url,
+                                        Integer expirationSeconds) {
+        try {
+            CommonResult<String> result = presignGetUrl(url, expirationSeconds);
+            return result != null && result.isSuccess() ? result.getData() : url;
+        } catch (UnsupportedOperationException e) {
+            return url;
+        }
     }
 
     @GetMapping(PREFIX + "/registered-file-content")
     @Operation(summary = "按登记地址读取文件内容")
     CommonResult<byte[]> getRegisteredFileContent(@RequestParam("url") String url,
                                                  @RequestParam("maxBytes") long maxBytes);
+
+    /**
+     * 按访问地址读取已登记文件的内容
+     *
+     * 只读取文件记录里访问地址完全一致的文件，同一地址有多条记录时取查询结果的最后一条；内容经文件存储器读取，不按地址发起下载
+     * 注意：远程调用时，infra 服务的异常会被包装成失败的 CommonResult，无法区分查询文件记录失败、读取存储失败，所以失败时统一返回 null
+     *
+     * @param url 完整的文件访问地址，调用方需先去掉查询串和锚点
+     * @param maxBytes 文件大小上限，单位：字节；记录的大小、读取到的内容超过上限时都不返回
+     * @return 文件内容；地址没有登记、超过大小上限、内容为空或读取失败时返回 null
+     */
+    default byte[] getFileContentByUrl(String url, long maxBytes) {
+        CommonResult<byte[]> result = getRegisteredFileContent(url, maxBytes);
+        return result != null && result.isSuccess() ? result.getData() : null;
+    }
 
 }
